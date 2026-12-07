@@ -1,0 +1,3 @@
+# This folder is not part of the website: Apache refuses every request to it.
+# Its files are only used by the PHP code (app/) or by phpMyAdmin (database/).
+Require all denied

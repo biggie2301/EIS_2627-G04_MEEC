@@ -1,1 +1,11 @@
+# NetBeans personal settings
 /nbproject/private/
+
+# Local configuration (database password, MockGateway key) — each member has their own
+/app/config/config.php
+
+# Files uploaded while using the app (e-POD photos, vehicle documents, WP5 codes)
+/storage/*/*
+# ...but keep the folders and the sample files used by database/cms.sql
+!/storage/*/.gitkeep
+!/storage/*/seed_*
