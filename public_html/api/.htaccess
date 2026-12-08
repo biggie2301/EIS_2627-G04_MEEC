@@ -1,0 +1,8 @@
+# Send every /api/... request to index.php (the API front controller).
+# Real files in this folder are still served directly.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
