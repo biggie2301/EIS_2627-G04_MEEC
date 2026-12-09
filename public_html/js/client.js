@@ -22,7 +22,7 @@
         var el = document.getElementById(id);
         el.innerHTML = "";               /* remove the "MAP" placeholder */
         var map = L.map(el, STATIC).setView(FEUP, zoom);
-        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
             maxZoom: 19,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         }).addTo(map);
