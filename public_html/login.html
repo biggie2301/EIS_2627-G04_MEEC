@@ -29,7 +29,7 @@
                 <section id="login" class="auth-section default" aria-labelledby="login-title">
                     <h1 id="login-title" class="auth-title">Welcome back</h1>
                     <p class="muted mb-2">Log in to access your area.</p>
-                    <form id="login-form" data-validate data-success="Login will be connected to the server in Sprint 2.">
+                    <form id="login-form" data-validate>
                         <div class="login-row">
                             <div class="login-fields">
                                 <div class="field">
@@ -51,16 +51,20 @@
                         </div>
                     </form>
 
-                    <!-- Sprint 1 prototype: there is no authentication yet, so these links open each role area -->
-                    <div class="card proto-nav" >
-                        <h3>Fast login (Sprint 1 prototype)</h3>
-                        <p class="small muted mb-0">Authentication arrives in Sprint 2. Log in above with <code>client@cms.pt</code>, <code>courier@cms.pt</code>, <code>staff@cms.pt</code> or <code>admin@cms.pt</code> (any password), or open an area directly:</p>
+                    <!-- Shown by js/login.js when a session is already open -->
+                    <div class="card proto-nav" id="session-box" hidden>
+                        <h3>You are logged in</h3>
+                        <p class="small muted mb-0">as <strong data-name></strong></p>
                         <div class="links">
-                            <a class="btn btn-outline btn-sm" href="client.html">Client area</a>
-                            <a class="btn btn-outline btn-sm" href="courier.html">Courier area</a>
-                            <a class="btn btn-outline btn-sm" href="staff.html">Staff panel</a>
-                            <a class="btn btn-outline btn-sm" href="admin.html">Admin panel</a>
+                            <a class="btn btn-sm" data-area href="index.html">Open my area</a>
+                            <button type="button" class="btn btn-outline btn-sm" data-logout>Log out</button>
                         </div>
+                    </div>
+
+                    <!-- Demo accounts created by database/cms.sql -->
+                    <div class="card proto-nav">
+                        <h3>Demo accounts</h3>
+                        <p class="small muted mb-0">Password <code>demo123</code> for all: <code>client@cms.pt</code>, <code>courier@cms.pt</code>, <code>staff@cms.pt</code>, <code>admin@cms.pt</code>.</p>
                     </div>
                 </section>
 
@@ -69,7 +73,6 @@
                     <h1 id="register-title" class="auth-title">Create account</h1>
                     <p class="muted mb-2">Clients can start immediately. Courier accounts are validated by our staff and staff accounts by an administrator.</p>
                     <form id="register-form" class="card" data-validate>
-                        <fieldset class="static-wrap">
                         <div class="form-grid">
                             <div class="field full">
                                 <label for="reg-role">I want to register as <span class="req">*</span></label>
@@ -98,7 +101,6 @@
                             <a href="#login" class="btn btn-outline">I already have an account</a>
                             <button type="submit" class="btn">Create account</button>
                         </div>
-                        </fieldset>
                     </form>
                 </section>
 
@@ -107,13 +109,11 @@
                     <h1 id="forgot-title" class="auth-title">Recover password</h1>
                     <p class="muted mb-2">Enter the email of your account and we will send you a reset link.</p>
                     <form id="forgot-form" class="card" data-validate>
-                        <fieldset class="static-wrap">
                         <div class="field"><label for="forgot-email">Account email <span class="req">*</span></label><input id="forgot-email" type="email" required data-rule="email" data-label="Email"><div class="field-error"></div></div>
                         <div class="form-actions">
                             <a href="#login" class="btn btn-outline">Back to login</a>
                             <button type="submit" class="btn">Send reset link</button>
                         </div>
-                        </fieldset>
                     </form>
                 </section>
             </div>

@@ -2,12 +2,13 @@
    CMS — client-side form validation (shared by every page)
    --------------------------------------------------------------------------
    Sprint 1 requirement: empty required fields must block the submission and
-   show error alerts. This script is attached to every <form data-validate>
-   (in the static prototype only the login form is active):
+   show error alerts. This script is attached to every <form data-validate>:
      • each invalid field gets a text error under it and is highlighted;
      • a popup lists every problem found;
-     • when the form is valid, form.cmsOnValid() is called if the page
-       defines it; otherwise a popup says the action comes in Sprint 2.
+     • when the form is valid, form.cmsOnValid() is called: the page script
+       sends the data to the API (Sprint 2).
+   The server validates again; CMSValidate.serverErrors(form, err, map) shows
+   the errors it returns under the right fields.
    Rules are declared in the HTML:
      required                       field must not be empty
      data-rule="email|phone|nif|username|password|lat|lng|positive|plate|future-date"
@@ -188,7 +189,7 @@
         form.noValidate = true;            /* use our messages instead of the browser's */
         var tried = false;
         form.addEventListener("submit", function (e) {
-            e.preventDefault();             /* Sprint 1: nothing is sent to a server */
+            e.preventDefault();             /* the page script sends the data with fetch (CMS.api) */
             tried = true;
             var res = validateForm(form);
             if (res.errors.length) {
@@ -213,7 +214,24 @@
         });
     }
 
+    /* Shows the errors sent back by the API under the matching inputs.
+       err is the Error from CMS.api (err.message, err.fields);
+       map links API field names to input ids, e.g. { email: "login-email" }. */
+    function serverErrors(form, err, map) {
+        var items = [], first = null;
+        Object.keys(err.fields || {}).forEach(function (field) {
+            var input = map && map[field] ? document.getElementById(map[field]) : null;
+            if (input) {
+                setError(input, err.fields[field]);
+                if (!first) { first = input; }
+            }
+            items.push(err.fields[field]);
+        });
+        toast(err.message || "Something went wrong", items.length > 1 ? items : [], "error");
+        if (first) { first.focus(); }
+    }
+
     document.querySelectorAll("form[data-validate]").forEach(attach);
 
-    window.CMSValidate = { rules: RULES, setError: setError, clearError: clearError, toast: toast };
+    window.CMSValidate = { rules: RULES, setError: setError, clearError: clearError, toast: toast, serverErrors: serverErrors, attach: attach };
 })();

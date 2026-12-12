@@ -48,3 +48,4 @@
     .login-fields { max-width: none; }
     .btn-round { width: 64px; height: 64px; font-size: 1.6rem; align-self: flex-end; }
 }
+.proto-nav[hidden] { display: none; }
