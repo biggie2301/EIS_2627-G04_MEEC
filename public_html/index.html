@@ -32,14 +32,17 @@
         </section>
 
         <div class="container">
-            <!-- Metrics (sample data) -->
+            <!-- Metrics (live data from GET api/public/stats, see js/home.js) -->
             <section aria-labelledby="numbers-title">
                 <h2 class="section-title" id="numbers-title">Our numbers</h2>
                 <div class="grid grid-3">
-                    <div class="card metric-card"><div class="value">1 248</div><div class="label">Deliveries</div></div>
-                    <div class="card metric-card"><div class="value">37</div><div class="label">Couriers</div></div>
-                    <div class="card metric-card"><div class="value">512</div><div class="label">Clients</div></div>
+                    <div class="card metric-card"><div class="value" id="stat-routes-today">–</div><div class="label">Routes completed today</div></div>
+                    <div class="card metric-card"><div class="value" id="stat-couriers">–</div><div class="label">Validated couriers</div></div>
+                    <div class="card metric-card"><div class="value" id="stat-deliveries">–</div><div class="label">Deliveries made</div></div>
                 </div>
+                <h3 class="fleet-title">Our fleet · <span id="stat-vehicles">–</span> approved vehicles</h3>
+                <div class="grid grid-4" id="stat-fleet" aria-live="polite"></div>
+                <p class="small muted" id="stats-error"></p>
             </section>
 
             <!-- Service highlights -->
@@ -95,5 +98,7 @@
         Courier Management System · EIS 2026/27 · Group G04
     </footer>
 <script src="js/api.js"></script>
+<script src="js/format.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>

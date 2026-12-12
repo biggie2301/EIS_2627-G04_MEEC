@@ -31,3 +31,5 @@
     background: var(--dark); color: #fff; display: grid; place-items: center; font-weight: 700;
 }
 .cta-card { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.fleet-title { margin: 22px 0 10px; font-size: 1.15rem; }
+.fleet-card .value { font-size: 1.9rem; }
