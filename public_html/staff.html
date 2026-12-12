@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/panels.css">
 </head>
-<body class="staff">
+<body class="staff" data-role="staff">
 <!-- No sketch was provided for this page: it reuses the dashboard layout of the Client / Courier sketches. -->
 <div class="dash">
     <aside class="sidebar" aria-label="Staff menu">
@@ -34,9 +34,9 @@
     </aside>
 
     <main class="main">
-        <fieldset class="static-wrap" disabled>
+        <fieldset class="static-wrap">
         <div class="main-top">
-            <a class="icon-btn" href="index.html" title="Log out" aria-label="Log out">
+            <a class="icon-btn" href="index.html" title="Log out" aria-label="Log out" data-logout>
                 <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6 L4 12 L10 18"/><path d="M4 12 H19 a8 8 0 0 1 0 16 H13"/></svg>
             </a>
         </div>
@@ -150,5 +150,8 @@
     </main>
 </div>
 <script src="js/api.js"></script>
+<script src="js/format.js"></script>
+<script src="js/validation.js"></script>
+<script src="js/session.js"></script>
 </body>
 </html>

@@ -311,3 +311,6 @@ table.table { width: 100%; border-collapse: collapse; background: #fff; }
     .nav-links a { padding: 12px 14px; font-size: 1rem; }
     .grid-4 { grid-template-columns: 1fr; }
 }
+
+/* User areas: hidden until js/session.js confirms who is logged in */
+body[data-role]:not(.session-ok) .dash { visibility: hidden; }
