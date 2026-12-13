@@ -3,10 +3,10 @@
    ========================================================================== */
 
 /* Highlight the sidebar item of the section being shown (no JavaScript) */
-.dash:not(:has(.view:target)) .side-nav a[href="#tracking"],
-.dash:has(#tracking:target) .side-nav a[href="#tracking"],
+.dash:not(:has(.view:target)) .side-nav a[href="#orders"],
+.dash:has(#orders:target) .side-nav a[href="#orders"],
+.dash:has(#order:target) .side-nav a[href="#orders"],
 .dash:has(#place-order:target) .side-nav a[href="#place-order"],
-.dash:has(#history:target) .side-nav a[href="#history"],
 .dash:has(#products:target) .side-nav a[href="#products"],
 .dash:has(#account:target) .side-nav a[href="#account"] {
     background: var(--pill); font-weight: 700; box-shadow: inset 0 0 0 1px #bfc1c4;
@@ -65,3 +65,24 @@
     .timeline li::after { display: none; }
     .timeline .node { width: 56px; height: 56px; }
 }
+
+/* ---------- Orders page (Sprint 2) ---------- */
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab { border: 1px solid #c9cbce; background: #fff; border-radius: 999px; padding: 6px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+.tab.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+.tab span { opacity: .7; font-weight: 500; }
+.search { padding: 8px 12px; border: 1px solid #c9cbce; border-radius: 999px; font: inherit; min-width: 220px; }
+.orders-table tbody tr { cursor: pointer; }
+.orders-table tbody tr:hover td { background: #f3f6f4; }
+.orders-table a.order-link { font-family: var(--mono); font-weight: 700; }
+.est { font-style: italic; color: var(--muted); }
+.na { color: var(--muted); }
+.back-link { display: inline-block; margin-bottom: 6px; font-weight: 600; }
+.timeline li.problem .node { background: #b3261e; border-color: #b3261e; color: #fff; }
+.timeline li.hold .node { background: #fff; border-color: #c77700; color: #c77700; }
+.quote { margin-top: 14px; padding: 12px 14px; background: #f4f6f5; border-radius: var(--radius-sm); }
+.quote table { width: 100%; font-size: .95rem; }
+.quote td.num { text-align: right; }
+.quote .total td { font-weight: 800; border-top: 1px solid #d5d7d9; padding-top: 6px; }
+.map-mode { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.pod-img { max-width: 100%; max-height: 220px; border: 1px solid #d5d7d9; border-radius: var(--radius-sm); background: #fff; }
