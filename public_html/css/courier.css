@@ -82,3 +82,22 @@
     .job-actions { border-left: 0; border-top: 2px solid var(--dark); flex-direction: row; padding-top: 6px; }
     .job-actions hr { width: 2px; height: 40px; border: 0; border-left: 2px solid var(--dark); }
 }
+
+/* ---------- Sprint 2: current route, job cards, dispatch offer ---------- */
+.stop.st-rto_hold { border-left: 5px solid #c77700; }
+.stop.st-in_progress { border-left: 5px solid var(--info); }
+.stop.st-initiated { border-left: 5px solid var(--green); }
+.stop.st-completed, .stop.st-returned { opacity: .65; }
+.stop .weigh { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.stop .weigh input { width: 120px; padding: 6px 10px; border: 1px solid #bfc3c8; border-radius: 6px; font: inherit; }
+.job-card.selected { outline: 3px solid var(--green); }
+.job-card.offered { outline: 3px dashed var(--info); }
+.offer-box {
+    position: fixed; right: 24px; top: 88px; z-index: 2500; width: min(380px, calc(100vw - 48px));
+    background: #fff; border-radius: var(--radius); box-shadow: 0 10px 40px rgba(0, 0, 0, .25); padding: 18px 20px;
+    border-top: 6px solid var(--info);
+}
+.offer-box h3 { margin: 0 0 6px; }
+.offer-box .count { font-family: var(--font-title); font-size: 2.4rem; font-weight: 700; color: var(--info); }
+.offer-box .bar { height: 6px; background: #e4e6e8; border-radius: 99px; overflow: hidden; margin: 6px 0 12px; }
+.offer-box .bar span { display: block; height: 100%; background: var(--info); transition: width 1s linear; }
