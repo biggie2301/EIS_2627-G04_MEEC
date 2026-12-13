@@ -45,3 +45,4 @@
 .colchart .cv { font-size: .8rem; font-weight: 700; }
 .collabels { display: flex; gap: 10px; padding-top: 6px; }
 .collabels span { flex: 1; text-align: center; font-size: .78rem; color: var(--muted); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }

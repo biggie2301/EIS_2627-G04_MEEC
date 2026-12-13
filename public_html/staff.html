@@ -25,7 +25,7 @@
             <ul class="side-nav">
                 <li><a href="#alerts">Alerts <span class="count">2</span></a></li>
                 <li><a href="#couriers">Courier Approvals</a></li>
-                <li><a href="#vehicles">Vehicle Approvals <span class="count">1</span></a></li>
+                <li><a href="#vehicles">Vehicle Approvals <span class="count" id="count-vehicle-approvals" hidden></span></a></li>
                 <li><a href="#fleet">Fleet</a></li>
                 <li><a href="#account">Account</a></li>
             </ul>
@@ -94,25 +94,8 @@
             <h1 class="page-title" id="t-veh">Vehicle Approvals</h1>
             <p class="page-subtitle">Check insurance and inspection certificates before a vehicle can be allocated.</p>
 
-            <article class="card vehicle-card">
-                <div class="head">
-                    <div><h3 class="mb-0">BIKE-0031 · Urban Arrow Cargo</h3><div class="small muted">Bike · 40 kg · 0,15 m³ · Courier: Miguel Santos · Submitted 02/nov/2026</div></div>
-                    <div><span class="badge badge-info">Updated information</span></div>
-                </div>
-                <div class="grid grid-2 mt-2">
-                    <table class="table doc-table"><tbody>
-                        <tr><th>Insurance</th><td><span class="badge badge-success">29/sep/2027</span> <span class="small">insurance_BIKE-0031.pdf</span></td></tr>
-                        <tr><th>Inspection</th><td><span class="badge badge-success">29/sep/2027</span> <span class="small">inspection_BIKE-0031.pdf</span></td></tr>
-                    </tbody></table>
-                    <ul class="checklist">
-                        <li><span class="badge badge-success no-dot">OK</span>Courier account validated</li>
-                        <li><span class="badge badge-success no-dot">OK</span>Insurance certificate uploaded and valid</li>
-                        <li><span class="badge badge-success no-dot">OK</span>Inspection certificate uploaded and valid</li>
-                        <li><span class="badge badge-success no-dot">OK</span>Declared capacity within Bike limits</li>
-                    </ul>
-                </div>
-                <div class="form-actions"><button type="button" class="btn btn-outline">Reject</button><button type="button" class="btn">Approve vehicle</button></div>
-            </article>
+            <!-- Approval cards built by js/staff-vehicles.js -->
+            <div id="approvals-list"><p class="muted">Loading…</p></div>
         </section>
 
         <!-- ============ FLEET ============ -->
@@ -122,9 +105,8 @@
             <div class="table-wrap">
                 <table class="table">
                     <thead><tr><th>Plate</th><th>Vehicle</th><th>Courier</th><th class="num">Capacity</th><th>Insurance</th><th>Inspection</th><th>Approval</th><th>Eligible</th></tr></thead>
-                    <tbody>
-                        <tr><td><strong>AA-12-BC</strong></td><td>Van · Renault Kangoo E-Tech</td><td>Miguel Santos</td><td class="num">650 kg · 3,3 m³</td><td><span class="badge badge-success">01/jun/2027</span></td><td><span class="badge badge-warning">28/nov/2026</span></td><td><span class="badge badge-success">Approved</span></td><td><span class="badge badge-success">Yes</span></td></tr>
-                        <tr><td><strong>BIKE-0031</strong></td><td>Bike · Urban Arrow Cargo</td><td>Miguel Santos</td><td class="num">40 kg · 0,15 m³</td><td><span class="badge badge-success">29/sep/2027</span></td><td><span class="badge badge-success">29/sep/2027</span></td><td><span class="badge badge-neutral">Pending</span></td><td><span class="badge badge-danger">No</span></td></tr>
+                    <tbody id="fleet-body">
+                        <tr><td colspan="8" class="muted">Loading…</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -153,5 +135,6 @@
 <script src="js/format.js"></script>
 <script src="js/validation.js"></script>
 <script src="js/session.js"></script>
+<script src="js/staff-vehicles.js"></script>
 </body>
 </html>
