@@ -27,7 +27,7 @@
                 <li><a href="#current">Current Job <span class="count ok">1</span></a></li>
                 <li><a href="#jobs">Available Jobs <span class="count ok">2</span></a></li>
                 <li><a href="#past">Past Jobs</a></li>
-                <li><a href="#vehicles">My Vehicles <span class="count">1</span></a></li>
+                <li><a href="#vehicles">My Vehicles <span class="count" id="count-vehicles" hidden></span></a></li>
                 <li><a href="#account">Account</a></li>
             </ul>
         </nav>
@@ -184,32 +184,41 @@
             <p class="page-subtitle">Vehicles need staff approval and valid insurance and inspection before they can be used.</p>
             <div class="table-wrap mb-2">
                 <table class="table">
-                    <thead><tr><th>Plate</th><th>Vehicle</th><th class="num">Capacity</th><th>Insurance</th><th>Inspection</th><th>Approval</th><th>Eligible</th></tr></thead>
-                    <tbody>
-                        <tr><td><strong>AA-12-BC</strong></td><td>Van<br><span class="small muted">Renault Kangoo E-Tech</span></td><td class="num">650 kg<br>3,3 m³</td><td><span class="badge badge-success">01/jun/2027</span></td><td><span class="badge badge-warning">28/nov/2026 · expires soon</span></td><td><span class="badge badge-success">Approved</span></td><td><span class="badge badge-success">Yes</span></td></tr>
-                        <tr><td><strong>BIKE-0031</strong></td><td>Bike<br><span class="small muted">Urban Arrow Cargo</span></td><td class="num">40 kg<br>0,15 m³</td><td><span class="badge badge-success">29/sep/2027</span></td><td><span class="badge badge-success">29/sep/2027</span></td><td><span class="badge badge-neutral">Pending review</span></td><td><span class="badge badge-danger">No</span><br><span class="small muted">not approved yet</span></td></tr>
+                    <thead><tr><th>Plate</th><th>Vehicle</th><th class="num">Capacity (type)</th><th>Insurance</th><th>Inspection</th><th>Approval</th><th>Eligible</th></tr></thead>
+                    <tbody id="vehicles-body">
+                        <tr><td colspan="7" class="muted">Loading…</td></tr>
                     </tbody>
                 </table>
             </div>
 
-            <form id="vehicle-form" class="card" style="max-width:980px">
+            <form id="vehicle-form" class="card" style="max-width:980px" data-validate>
                 <h3>Register a vehicle</h3>
                 <div class="form-grid">
                     <div class="field"><label for="v-plate">License plate <span class="req">*</span></label><input id="v-plate" required data-rule="plate" data-label="License plate" placeholder="AA-00-AA"><div class="field-error"></div></div>
                     <div class="field"><label for="v-model">Model <span class="req">*</span></label><input id="v-model" required data-label="Model" placeholder="e.g. Renault Kangoo"><div class="field-error"></div></div>
                     <div class="field"><label for="v-type">Vehicle type <span class="req">*</span></label>
                         <select id="v-type" required data-label="Vehicle type">
-                            <option value="">— Select —</option><option>Bike</option><option>Moto</option><option>Van</option><option>Truck</option>
-                        </select><div class="field-error"></div></div>
+                            <option value="">— Select —</option>
+                        </select><div class="hint">The type sets the capacity used for routes</div><div class="field-error"></div></div>
                     <div class="field"></div>
-                    <div class="field"><label for="v-weight">Max. weight (kg) <span class="req">*</span></label><input id="v-weight" required data-rule="positive" data-max="12000" data-label="Max. weight" inputmode="decimal"><div class="field-error"></div></div>
-                    <div class="field"><label for="v-vol">Max. volume (m³) <span class="req">*</span></label><input id="v-vol" required data-rule="positive" data-max="50" data-label="Max. volume" inputmode="decimal"><div class="field-error"></div></div>
                     <div class="field"><label for="v-ins-date">Insurance expiry date <span class="req">*</span></label><input id="v-ins-date" type="date" required data-rule="future-date" data-label="Insurance expiry date"><div class="field-error"></div></div>
                     <div class="field"><label for="v-ins-doc">Insurance certificate <span class="req">*</span></label><input id="v-ins-doc" type="file" required accept=".pdf,.jpg,.jpeg,.png" data-maxsize="5" data-label="Insurance certificate"><div class="hint">PDF, JPG or PNG · max 5 MB</div><div class="field-error"></div></div>
                     <div class="field"><label for="v-insp-date">Inspection expiry date <span class="req">*</span></label><input id="v-insp-date" type="date" required data-rule="future-date" data-label="Inspection expiry date"><div class="field-error"></div></div>
                     <div class="field"><label for="v-insp-doc">Inspection certificate <span class="req">*</span></label><input id="v-insp-doc" type="file" required accept=".pdf,.jpg,.jpeg,.png" data-maxsize="5" data-label="Inspection certificate"><div class="hint">PDF, JPG or PNG · max 5 MB</div><div class="field-error"></div></div>
                 </div>
                 <div class="form-actions"><button type="reset" class="btn btn-outline">Clear</button><button type="submit" class="btn">Submit for approval</button></div>
+            </form>
+
+            <form id="renew-form" class="card mt-2" style="max-width:980px" data-validate>
+                <h3>Renew a document</h3>
+                <p class="small muted">Upload a new insurance or inspection certificate. The vehicle goes back to staff approval.</p>
+                <div class="form-grid">
+                    <div class="field"><label for="r-vehicle">Vehicle <span class="req">*</span></label><select id="r-vehicle" required data-label="Vehicle"><option value="">— Select —</option></select><div class="field-error"></div></div>
+                    <div class="field"><label for="r-kind">Document <span class="req">*</span></label><select id="r-kind" required data-label="Document"><option value="insurance">Insurance</option><option value="inspection">Inspection</option></select><div class="field-error"></div></div>
+                    <div class="field"><label for="r-date">New expiry date <span class="req">*</span></label><input id="r-date" type="date" required data-rule="future-date" data-label="New expiry date"><div class="field-error"></div></div>
+                    <div class="field"><label for="r-doc">New certificate <span class="req">*</span></label><input id="r-doc" type="file" required accept=".pdf,.jpg,.jpeg,.png" data-maxsize="5" data-label="New certificate"><div class="hint">PDF, JPG or PNG · max 5 MB</div><div class="field-error"></div></div>
+                </div>
+                <div class="form-actions"><button type="submit" class="btn">Upload document</button></div>
             </form>
         </section>
 
@@ -239,5 +248,6 @@
 <script src="js/session.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="js/courier.js"></script>
+<script src="js/courier-vehicles.js"></script>
 </body>
 </html>

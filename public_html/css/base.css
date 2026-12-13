@@ -314,3 +314,4 @@ table.table { width: 100%; border-collapse: collapse; background: #fff; }
 
 /* User areas: hidden until js/session.js confirms who is logged in */
 body[data-role]:not(.session-ok) .dash { visibility: hidden; }
+[hidden] { display: none !important; }
