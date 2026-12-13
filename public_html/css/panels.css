@@ -29,7 +29,9 @@
 .admin .dash:not(:has(.view:target)) .side-nav a[href="#dashboard"],
 .dash:has(#dashboard:target) .side-nav a[href="#dashboard"],
 .dash:has(#staff:target) .side-nav a[href="#staff"],
-.dash:has(#users:target) .side-nav a[href="#users"] {
+.dash:has(#users:target) .side-nav a[href="#users"],
+.dash:has(#pricing:target) .side-nav a[href="#pricing"],
+.dash:has(#data:target) .side-nav a[href="#data"] {
     background: var(--pill); font-weight: 700; box-shadow: inset 0 0 0 1px #bfc1c4;
 }
 /* horizontal bar chart (one series → one colour) */
@@ -46,3 +48,6 @@
 .collabels { display: flex; gap: 10px; padding-top: 6px; }
 .collabels span { flex: 1; text-align: center; font-size: .78rem; color: var(--muted); }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Sprint 2: CSV import result */
+.csv-errors { max-height: 220px; overflow: auto; font-size: .88rem; margin: 8px 0 0; padding-left: 18px; }

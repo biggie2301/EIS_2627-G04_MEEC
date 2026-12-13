@@ -23,8 +23,8 @@
         </div>
         <nav>
             <ul class="side-nav">
-                <li><a href="#alerts">Alerts <span class="count">2</span></a></li>
-                <li><a href="#couriers">Courier Approvals</a></li>
+                <li><a href="#alerts">Alerts <span class="count" id="count-alerts" hidden></span></a></li>
+                <li><a href="#couriers">Courier Approvals <span class="count" id="count-couriers" hidden></span></a></li>
                 <li><a href="#vehicles">Vehicle Approvals <span class="count" id="count-vehicle-approvals" hidden></span></a></li>
                 <li><a href="#fleet">Fleet</a></li>
                 <li><a href="#account">Account</a></li>
@@ -46,24 +46,12 @@
             <h1 class="page-title" id="t-alerts">Alerts</h1>
             <p class="page-subtitle">Updated and outdated vehicle information that needs your attention.</p>
             <div class="grid grid-4 mb-2">
-                <div class="card kpi"><span class="k-label">Couriers to validate</span><span class="k-value">0</span></div>
-                <div class="card kpi"><span class="k-label">Vehicles to approve</span><span class="k-value">1</span></div>
-                <div class="card kpi"><span class="k-label">Expired documents</span><span class="k-value" style="color:var(--danger)">0</span></div>
-                <div class="card kpi"><span class="k-label">Expiring ≤ 30 days</span><span class="k-value" style="color:var(--warning)">1</span></div>
+                <div class="card kpi"><span class="k-label">Couriers to validate</span><span class="k-value" id="k-couriers">–</span></div>
+                <div class="card kpi"><span class="k-label">Vehicles to approve</span><span class="k-value" id="k-vehicles">–</span></div>
+                <div class="card kpi"><span class="k-label">Expired documents</span><span class="k-value" style="color:var(--danger)" id="k-expired">–</span></div>
+                <div class="card kpi"><span class="k-label">Expiring ≤ 30 days</span><span class="k-value" style="color:var(--warning)" id="k-expiring">–</span></div>
             </div>
-
-            <div class="alert alert-info">
-                <div class="grow"><span class="badge badge-info">Updated</span> <strong style="display:inline">BIKE-0031 · Bike Urban Arrow Cargo</strong>
-                    <div class="mt-1">New vehicle registered with insurance and inspection documents.</div>
-                    <div class="alert-meta">Courier: Miguel Santos · 02/nov/2026 · Insurance 29/sep/2027 · Inspection 29/sep/2027</div></div>
-                <div class="actions"><button type="button" class="btn btn-outline btn-sm">Review</button><button type="button" class="btn btn-dark btn-sm">Mark resolved</button></div>
-            </div>
-            <div class="alert alert-warning">
-                <div class="grow"><span class="badge badge-warning">Expiring soon</span> <strong style="display:inline">AA-12-BC · Van Renault Kangoo E-Tech</strong>
-                    <div class="mt-1">Inspection certificate expires in less than 30 days.</div>
-                    <div class="alert-meta">Courier: Miguel Santos · 01/nov/2026 · Insurance 01/jun/2027 · Inspection 28/nov/2026</div></div>
-                <div class="actions"><button type="button" class="btn btn-outline btn-sm">Review</button><button type="button" class="btn btn-dark btn-sm">Mark resolved</button></div>
-            </div>
+            <div id="alerts-list"><p class="muted">Loading…</p></div>
         </section>
 
         <!-- ============ COURIER APPROVALS (UC-18) ============ -->
@@ -73,18 +61,14 @@
             <div class="table-wrap">
                 <table class="table">
                     <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>NIF</th><th>Registered</th><th class="num">Vehicles</th><th>Actions</th></tr></thead>
-                    <tbody>
-                        <tr><td colspan="7" class="muted" style="text-align:center">No courier accounts waiting for validation.</td></tr>
-                    </tbody>
+                    <tbody id="pending-couriers"><tr><td colspan="7" class="muted">Loading…</td></tr></tbody>
                 </table>
             </div>
             <h2 class="section-h2">All couriers</h2>
             <div class="table-wrap">
                 <table class="table">
                     <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Validated by</th><th class="num">Vehicles</th><th class="num">Deliveries</th><th>Active route</th></tr></thead>
-                    <tbody>
-                        <tr><td>Miguel Santos</td><td>courier@cms.pt</td><td><span class="badge badge-success">Approved</span></td><td>Rui Costa<br><span class="small muted">05/jul/2026</span></td><td class="num">2</td><td class="num">1</td><td>Route #2 <span class="badge badge-warning">In Progress</span></td></tr>
-                    </tbody>
+                    <tbody id="all-couriers"><tr><td colspan="7" class="muted">Loading…</td></tr></tbody>
                 </table>
             </div>
         </section>
@@ -116,7 +100,7 @@
         <section class="view" id="account" aria-labelledby="t-acc">
             <h1 class="page-title" id="t-acc">Account</h1>
             <p class="page-subtitle">Edit your personal details.</p>
-            <form id="account-form" class="card" style="max-width:900px">
+            <form id="account-form" class="card" style="max-width:900px" data-validate>
                 <div class="form-grid">
                     <div class="field"><label for="acc-name">Full name <span class="req">*</span></label><input id="acc-name" required value="Rui Costa" data-label="Full name"><div class="field-error"></div></div>
                     <div class="field"><label for="acc-username">Username <span class="req">*</span></label><input id="acc-username" required value="rcosta" data-rule="username" data-label="Username"><div class="field-error"></div></div>
@@ -136,5 +120,8 @@
 <script src="js/validation.js"></script>
 <script src="js/session.js"></script>
 <script src="js/staff-vehicles.js"></script>
+<script src="js/staff-alerts.js"></script>
+<script src="js/staff-couriers.js"></script>
+<script src="js/account.js"></script>
 </body>
 </html>
