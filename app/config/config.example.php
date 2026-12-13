@@ -42,6 +42,9 @@ return [
         'slug'     => '',
         'api_key'  => '',
         'currency' => 'EUR',
+        /* With no api_key, payments are simulated (confirmed at once) so the
+           app still works; set to false to require the real MockGateway. */
+        'simulate_without_key' => true,
     ],
 
     /* Uploaded files (e-POD signatures/photos, vehicle documents, WP5 codes) */
