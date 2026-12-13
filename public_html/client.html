@@ -153,14 +153,13 @@
             <div class="grid grid-2 align-start">
                 <div class="table-wrap">
                     <table class="table">
-                        <thead><tr><th>#</th><th>Description</th><th>Category</th><th class="num">Weight</th><th class="num">Volume</th></tr></thead>
-                        <tbody>
-                            <tr><td>1</td><td>Laptop Dell XPS 15</td><td>Electronics</td><td class="num">2,5 kg</td><td class="num">0,012 m³</td></tr>
-                            <tr><td>2</td><td>Box of engineering books</td><td>Books</td><td class="num">12 kg</td><td class="num">0,04 m³</td></tr>
+                        <thead><tr><th>#</th><th>Description</th><th>Category</th><th class="num">Weight</th><th class="num">Volume</th><th></th></tr></thead>
+                        <tbody id="products-body">
+                            <tr><td colspan="6" class="muted">Loading…</td></tr>
                         </tbody>
                     </table>
                 </div>
-                <form id="product-form" class="card">
+                <form id="product-form" class="card" data-validate>
                     <h3>Register product</h3>
                     <div class="form-grid">
                         <div class="field full"><label for="p-desc">Description <span class="req">*</span></label><input id="p-desc" required maxlength="120" data-label="Description" placeholder="e.g. Laptop, box of books…"><div class="field-error"></div></div>
@@ -168,7 +167,7 @@
                             <select id="p-cat" required data-label="Category">
                                 <option value="">— Select —</option>
                                 <option>Electronics</option><option>Documents</option><option>Books</option><option>Clothing</option>
-                                <option>Food &amp; Beverage</option><option>Furniture</option><option>Home</option><option>Sports</option><option>Other</option>
+                                <option>Food &amp; Beverage</option><option>Furniture</option><option>Home</option><option>Sports</option><option>Equipment</option><option>Other</option>
                             </select><div class="field-error"></div></div>
                         <div class="field"><label for="p-w">Weight (kg) <span class="req">*</span></label><input id="p-w" required data-rule="positive" data-max="10000" data-label="Weight" inputmode="decimal" placeholder="2.5"><div class="field-error"></div></div>
                         <div class="field"><label for="p-v">Volume (m³) <span class="req">*</span></label><input id="p-v" required data-rule="positive" data-max="50" data-label="Volume" inputmode="decimal" placeholder="0.012"><div class="hint">length × width × height in metres</div><div class="field-error"></div></div>
@@ -204,5 +203,6 @@
 <script src="js/session.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="js/client.js"></script>
+<script src="js/client-products.js"></script>
 </body>
 </html>
