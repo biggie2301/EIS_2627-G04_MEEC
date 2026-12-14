@@ -81,7 +81,7 @@ Keep the folder name `EIS_2627-G04_MEEC`. In NetBeans: **File → Open Project**
 The script deletes and recreates the database. **Import it again every time `database/cms.sql` changes** (after a `git pull`).
 
 ### 3.4 Local configuration (optional for most work)
-Copy `app/config/config.example.php` to `app/config/config.php`. Without it the app uses the example file, which works with a default XAMPP (MySQL user `root`, no password). `config.php` is needed for the MockGateway payments: paste the team's slug and `sk_test_` key there. **Never commit `config.php`.**
+Copy `app/config/config.example.php` to `app/config/config.php`. Without it the app uses the example file, which works with a default XAMPP (MySQL user `root`, no password). For the **MockGateway** payments paste the team's slug and `sk_test_` key in `config.php`. With no key, payments are **simulated** (confirmed at once) so the rest of the app can still be tested; set `simulate_without_key` to `false` to require the real gateway. **Never commit `config.php`.**
 
 ### 3.5 Open the app
 - App: `http://localhost/EIS_2627-G04_MEEC/public_html/`
@@ -111,7 +111,33 @@ Couriers `tiago.courier@cms.pt` and `ines.courier@cms.pt`, and staff `joana.staf
 
 ---
 
-## 5. Core System Requirements & Actors
+## 5. What Sprint 2 implements
+
+| Feature | Where (page → API → business logic) |
+|---|---|
+| Login, registration, sessions, roles | `login.html` → `/api/auth` → `AuthService` (bcrypt `password_hash`) |
+| Public numbers for visitors | `index.html` → `/api/public/stats` → `StatsService` |
+| Products, orders, pricing (OSRM distance) | `client.html` → `/api/products`, `/api/orders` → `ProductService`, `OrderService`, `PricingService`, `RoutingService` |
+| **Orders page** (past + current, Status column, detail view) | `client.html#orders` / `#order` → `/api/orders` |
+| **WP1** MockGateway payment | `client.html#order` → `/api/payments` → `PaymentService` |
+| **WP2** Route pooling + multi-stop OSRM map | `courier.html#jobs` / `#current` → `/api/jobs/accept`, `/api/jobs/current`, `/api/routing` → `JobService` |
+| **WP3** Dispatch queue (nearest courier, 60 s) | `courier.html` offer box → `/api/dispatch/offers` → `DispatchService` |
+| **WP4** Re-weighting / Return-to-Origin | `courier.html#current` pick-up weight → `/api/jobs/orders/{id}/pickup`; client pays the fee (WP1 flow) |
+| **WP5** Delivery code | client downloads `/api/delivery-codes/{id}`; courier types it with the e-POD (`/api/jobs/orders/{id}/deliver`) |
+| Vehicles, documents, staff approvals, alerts | `courier.html#vehicles`, `staff.html` → `/api/vehicles`, `/api/vehicle-approvals`, `/api/alerts` |
+| Account editing, user validation | every page `#account` → `/api/account`; `staff.html#couriers`, `admin.html#staff` → `/api/users` |
+| Admin dashboard, pricing, CSV | `admin.html` → `/api/dashboard`, `/api/pricing`, `/api/csv` |
+
+### Demo script (oral presentation)
+1. **WP1:** log in as `client@cms.pt` → Place Order (click two points on the map) → the order opens as *Awaiting payment* → **Pay now** → MockGateway tab → back, **I have paid — check payment** → *Waiting for courier*.
+2. **WP3:** in another browser (or private window) log in as `courier@cms.pt` → within 5 s the **offer box** shows the new order with a 60 s countdown → *Accept* (or *Decline*, and the next nearest courier gets it).
+3. **WP4:** in *Current Job* type a real weight **above** the declared one → *Picked up* → the order goes to *On hold – payment due*; the client sees **Pay extra fee** on the order → after paying, the courier continues.
+4. **WP5 + e-POD:** the client downloads the **delivery code**; the courier clicks *Deliver*, the recipient signs, the courier types the code → *Delivered*.
+5. **WP2:** select several jobs in *Available Jobs* → the capacity bars use the vehicle type limits → *Accept selected as one route* → the map shows every stop.
+
+---
+
+## 6. Core System Requirements & Actors
 * **Clients:** register products, place orders with origin and destination GPS coordinates, pay them through MockGateway (WP1), follow every order (past and present) on the Orders page, and settle Return-to-Origin fees (WP4).
 * **Couriers:** register vehicles, receive dispatch offers with a 60-second window (WP3), pool several orders into one route within the vehicle type's capacity with an OSRM multi-stop map (WP2), move orders through `Initiated → In Progress → Completed`, re-weigh parcels at pickup (WP4), and submit the e-POD with the recipient's delivery code (WP5).
 * **Staff:** validate courier accounts and approve vehicles (valid insurance and inspection documents), with alerts for updated or expired documents.
@@ -120,7 +146,7 @@ Couriers `tiago.courier@cms.pt` and `ines.courier@cms.pt`, and staff `joana.staf
 
 ---
 
-## 6. Technical Stack
+## 7. Technical Stack
 * **Frontend:** HTML5, CSS3, JavaScript, Leaflet.js + OpenStreetMap tiles, OSRM routes.
 * **Backend:** PHP 8 (object-oriented), PDO, sessions, cURL.
 * **Database:** MySQL / MariaDB (XAMPP), managed with phpMyAdmin.
@@ -129,7 +155,7 @@ Couriers `tiago.courier@cms.pt` and `ines.courier@cms.pt`, and staff `joana.staf
 
 ---
 
-## 7. Deliverables (Sprint 2)
+## 8. Deliverables (Sprint 2)
 A single `.zip` submitted by the team leader on Moodle with:
 1. PHP/HTML/CSS/JS 3-tier source code with sample test data.
 2. `database/cms.sql` — physical database script with the schema and sample data inserts.
